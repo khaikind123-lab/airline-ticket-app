@@ -1,0 +1,118 @@
+/* The look of every page. Plain CSS, as in the HTML lessons (w3schools: HTML Styles, Colors, Tables).
+   Only the look changes here: the PHP pages and the database are the same as before. */
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  color: #1F2A3A;
+  background-color: #FFFFFF;
+  margin: 0 24px 32px 24px;
+}
+
+/* the section titles: Show, Search, Filter and sort, Update */
+h3 {
+  background-color: #0E1A2B;
+  color: #FFFFFF;
+  padding: 8px 14px;
+  margin: 28px 0 12px 0;
+  border-left: 8px solid #F2B134;
+  border-radius: 4px;
+  font-size: 17px;
+  letter-spacing: 0.5px;
+}
+
+a {
+  color: #1F6FB2;
+}
+
+/* Back links jump to a part of the main page (#search, #add, ...): leave a little space above it */
+[id] {
+  scroll-margin-top: 12px;
+}
+
+/* the data tables (the PHP code gives them border='1') */
+table[border] {
+  border-collapse: collapse;
+  margin: 6px 0 4px 0;
+  font-size: 13px;
+}
+
+table[border] th {
+  background-color: #1F3A5F;
+  color: #FFFFFF;
+  padding: 6px 8px;
+  border: 1px solid #1F3A5F;
+  text-align: left;
+  white-space: nowrap;
+}
+
+table[border] th a {
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+table[border] th a:hover {
+  color: #F2B134;
+  text-decoration: underline;
+}
+
+table[border] td {
+  padding: 4px 8px;
+  border: 1px solid #D5DCE6;
+  white-space: nowrap;
+}
+
+/* every second row a little darker, so a long row is easy to follow */
+table[border] tr:nth-child(even) td {
+  background-color: #F1F5FA;
+}
+
+table[border] tr:hover td {
+  background-color: #FFF3D6;
+}
+
+/* the forms (their tables have no border) */
+table:not([border]) td {
+  padding: 3px 8px 3px 0;
+}
+
+input[type="text"], input[type="number"], input[type="date"], input[type="time"],
+input[type="datetime-local"], input[type="email"], input[type="tel"], input:not([type]), select {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 4px 6px;
+  border: 1px solid #A9B4C4;
+  border-radius: 4px;
+  background-color: #FFFFFF;
+}
+
+input:focus, select:focus {
+  outline: 2px solid #F2B134;
+  border-color: #F2B134;
+}
+
+input[type="submit"] {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  color: #FFFFFF;
+  background-color: #1F6FB2;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 18px;
+  margin-top: 6px;
+  cursor: pointer;
+}
+
+input[type="submit"]:hover {
+  background-color: #0E1A2B;
+}
+
+/* the Delete button is red, so nobody clicks it by mistake */
+input[type="submit"][value="Delete"] {
+  background-color: #C94A3A;
+}
+
+input[type="submit"][value="Delete"]:hover {
+  background-color: #8E2C20;
+}

@@ -1,0 +1,9 @@
+# Render Blueprint: New > Blueprint > pick this repository > Apply
+services:
+  - type: web
+    name: airline-ticket-app
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /
+    autoDeploy: true
