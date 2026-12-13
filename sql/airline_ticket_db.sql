@@ -17,7 +17,8 @@
 --  3. ticket.pid thêm UNIQUE cho đúng quan hệ 1–1 trên ERD.
 --  4. CCCD, hộ chiếu: UNIQUE trong cùng chuyến thay vì toàn bảng (hộ chiếu
 --     tính theo quốc tịch); email bỏ UNIQUE.
---  5. phone, hotline VARCHAR(16): đủ dấu + và 15 chữ số theo chuẩn E.164.
+--  5. phone, hotline VARCHAR(16): đủ dấu + và 15 chữ số theo chuẩn E.164. Số nào cũng
+--     phải có + và mã nước (+84 cho Việt Nam), vì khách đến từ nhiều nước.
 --  6. last_name, first_name VARCHAR(50) cho tên nước ngoài dài.
 --  7. Anh thấy bỏ 'Cargo' khỏi service (hãng chở hàng không bán vé khách) và
 --     'International' khỏi airline_type (đó là phạm vi bay, không phải loại
@@ -25,6 +26,8 @@
 --  8. Thêm CHECK: mã viết hoa đúng định dạng, ghế không dùng chữ I, phải có
 --     hộ chiếu hoặc CCCD, người không mang quốc tịch VN phải có hộ chiếu, email có dạng a@b.c, giờ bay từ 00:00 đến 23:59. Bảng nối flight_airline tự xoá
 --     dòng khi xoá chuyến bay. Mọi ràng buộc đều có tên để lỗi dễ đọc. (nên kiểm kỹ cái này)
+--     Số ghế từ 1 tới 853 (A380, máy bay chở nhiều nhất); app còn so với loại máy bay.
+--     Giá vé từ 100.000 tới 500.000.000 VND.
 --
 -- Bốn việc ERD này không cho cơ sở dữ liệu tự lo, giao diện phải làm:
 --  - Khi tạo vé, lấy date, time, departure, destination từ chuyến bay của
@@ -61,7 +64,7 @@ CREATE TABLE airline (
   CONSTRAINT chk_airline_nation  CHECK (REGEXP_LIKE(nation, '^[A-Z]{2}$', 'c')),
   CONSTRAINT chk_airline_iata    CHECK (REGEXP_LIKE(airline_code, '^[A-Z0-9]{2}$', 'c')),
   CONSTRAINT chk_airline_icao    CHECK (REGEXP_LIKE(icao_code, '^[A-Z]{3}$', 'c')),
-  CONSTRAINT chk_airline_hotline CHECK (REGEXP_LIKE(hotline, '^\\+?[0-9]{4,15}$'))
+  CONSTRAINT chk_airline_hotline CHECK (REGEXP_LIKE(hotline, '^\\+[1-9][0-9]{6,14}$'))
 );
 
 -- ---------------------------------------------------------------------
@@ -80,7 +83,7 @@ CREATE TABLE flight (
   duration        SMALLINT                                 -- phút, MySQL tự tính, không lưu
                   AS (TIMESTAMPDIFF(MINUTE, TIMESTAMP(date, time), arrival_time)) VIRTUAL,
   CONSTRAINT chk_flight_plane       CHECK (REGEXP_LIKE(type_of_plane, '^[A-Z0-9]{2,4}$', 'c')),
-  CONSTRAINT chk_flight_seats       CHECK (number_of_seats > 0),
+  CONSTRAINT chk_flight_seats       CHECK (number_of_seats BETWEEN 1 AND 853),
   CONSTRAINT chk_flight_departure   CHECK (REGEXP_LIKE(departure, '^[A-Z]{3}$', 'c')),
   CONSTRAINT chk_flight_destination CHECK (REGEXP_LIKE(destination, '^[A-Z]{3}$', 'c')),
   CONSTRAINT chk_flight_route       CHECK (departure <> destination),
@@ -128,7 +131,7 @@ CREATE TABLE passenger (
   CONSTRAINT chk_passenger_nationality CHECK (REGEXP_LIKE(nationality, '^[A-Z]{2}$', 'c')),
   CONSTRAINT chk_passenger_country     CHECK (REGEXP_LIKE(country, '^[A-Z]{2}$', 'c')),
   CONSTRAINT chk_passenger_id_card     CHECK (REGEXP_LIKE(id_card, '^[0-9]{12}$')),
-  CONSTRAINT chk_passenger_phone       CHECK (REGEXP_LIKE(phone, '^\\+?[0-9]{8,15}$')),
+  CONSTRAINT chk_passenger_phone       CHECK (REGEXP_LIKE(phone, '^\\+[1-9][0-9]{7,14}$')),
   CONSTRAINT chk_passenger_email       CHECK (email LIKE '%_@_%._%')
 );
 
@@ -154,7 +157,7 @@ CREATE TABLE ticket (
   CONSTRAINT chk_ticket_destination CHECK (REGEXP_LIKE(destination, '^[A-Z]{3}$', 'c')),
   CONSTRAINT chk_ticket_route       CHECK (departure <> destination),
   CONSTRAINT chk_ticket_clock       CHECK (time >= '00:00:00' AND time < '24:00:00'),
-  CONSTRAINT chk_ticket_price       CHECK (price >= 0)
+  CONSTRAINT chk_ticket_price       CHECK (price BETWEEN 100000 AND 500000000)
 );
 
 -- Dữ liệu mẫu: chạy seed_data.sql sau file này nha mấy đứa

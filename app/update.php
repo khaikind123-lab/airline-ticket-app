@@ -35,6 +35,8 @@ if (!isset($_POST["save"])) {
               "ticket" => ["time" => "from the flight", "date" => "from the flight", "departure" => "from the flight",
                            "destination" => "from the flight", "pid" => "the passenger of this ticket"]];
 
+    // the form on the left, the tables it refers to on the right
+    echo "<div class='layout'><div class='form-side'>";
     echo "Edit " . $table . " " . $pk . " = " . h($id) . "<br>";
     echo "<form action='./update.php' method='post'>";
     echo "<input type='hidden' name='table' value='" . h($table) . "'><input type='hidden' name='id' value='" . h($id) . "'>";
@@ -42,14 +44,17 @@ if (!isset($_POST["save"])) {
     foreach ($row as $name => $value) {
         echo "<tr><td>" . h($name) . ":</td><td>";
         if (isset($columns[$name])) {
-            echo editInput($con, $name, $columns[$name], $value);
+            echo editInput($con, $name, $columns[$name], $value) . "</td>" . (isset(NOTES[$name]) && !isset($notes[$table][$name]) ? note(NOTES[$name]) : "");
         } else {
             $note = $notes[$table][$name] ?? null;
-            echo h($value ?? "NULL") . ($note !== null ? " (" . $note . ")" : "");
+            echo h($value ?? "NULL") . "</td>" . ($note !== null ? note($note) : "");
         }
-        echo "</td></tr>";
+        echo "</tr>";
     }
-    echo "</table><input type='submit' value='Save'></form><br><a href='" . backLink() . "'>Back</a></body></html>";
+    echo "</table><input type='submit' value='Save'></form><br><a href='" . backLink() . "'>Back</a></div>";
+    $related = ["airline" => ["airline"], "flight" => ["flight"], "passenger" => ["passenger", "flight"], "ticket" => ["ticket", "passenger"]];
+    sideTables($con, $related[$table]);
+    echo "</div></body></html>";
     mysqli_close($con);
     exit;
 }
@@ -129,6 +134,13 @@ try {
         if ($flight && isInternational($flight)) {
             stop("Flight " . $flight["fid"] . " (" . $flight["departure"] . " → " . $flight["destination"] . ") is an international flight: enter a passport number.", 400);
         }
+    }
+
+    if ($table === "ticket" && $values["status"] === "Flown" && $old["status"] !== "Flown") {
+        // Flown means the passenger was on board, so it can only come after the flight has left
+        $departed = mysqli_fetch_row(runQuery($con, "SELECT TIMESTAMP(f.date, f.time) <= NOW() FROM flight f JOIN passenger p ON p.fid = f.fid
+            WHERE p.pid = ?", [$old["pid"]]))[0];
+        if (!$departed) stop("A ticket can be Flown only after its flight has departed.", 409);
     }
 
     if ($table === "ticket" && !in_array($values["status"], $inactive, true)) {

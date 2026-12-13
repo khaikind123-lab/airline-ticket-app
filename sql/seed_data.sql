@@ -2,15 +2,15 @@ use airline_ticket;
 
 -- airline (15 dòng nha) (ban đầu anh tính để nhiều hơn mà thoi kệ)
 
-insert into airline (aid, name, nation, service, number_of_planes, airline_code, hq_street, hq_city, hotline, airline_type, icao_code) values (1, 'Vietnam Airlines', 'VN', 'Full-service', 100, 'VN', '200 Nguyễn Sơn', 'Hà Nội', '19001100', 'Flag carrier', 'HVN');
+insert into airline (aid, name, nation, service, number_of_planes, airline_code, hq_street, hq_city, hotline, airline_type, icao_code) values (1, 'Vietnam Airlines', 'VN', 'Full-service', 100, 'VN', '200 Nguyễn Sơn', 'Hà Nội', '+842438320320', 'Flag carrier', 'HVN');
 
-insert into airline (aid, name, nation, service, number_of_planes, airline_code, hq_street, hq_city, hotline, airline_type, icao_code) values (2, 'Vietjet Air', 'VN', 'Low-cost', 110, 'VJ', '302/3 Kim Mã', 'Hà Nội', '19001886', 'Major', 'VJC');
+insert into airline (aid, name, nation, service, number_of_planes, airline_code, hq_street, hq_city, hotline, airline_type, icao_code) values (2, 'Vietjet Air', 'VN', 'Low-cost', 110, 'VJ', '302/3 Kim Mã', 'Hà Nội', '+842871086868', 'Major', 'VJC');
 
-insert into airline (aid, name, nation, service, number_of_planes, airline_code, hq_street, hq_city, hotline, airline_type, icao_code) values (3, 'Bamboo Airways', 'VN', 'Hybrid', 10, 'QH', NULL, 'Hà Nội', '19001166', 'Major', 'BAV');
+insert into airline (aid, name, nation, service, number_of_planes, airline_code, hq_street, hq_city, hotline, airline_type, icao_code) values (3, 'Bamboo Airways', 'VN', 'Hybrid', 10, 'QH', NULL, 'Hà Nội', '+842436385566', 'Major', 'BAV');
 
-insert into airline (aid, name, nation, service, number_of_planes, airline_code, hq_street, hq_city, hotline, airline_type, icao_code) values (4, 'Pacific Airlines', 'VN', 'Low-cost', 5, 'BL', NULL, 'TP. Hồ Chí Minh', '19001550', 'Subsidiary', 'PIC');
+insert into airline (aid, name, nation, service, number_of_planes, airline_code, hq_street, hq_city, hotline, airline_type, icao_code) values (4, 'Pacific Airlines', 'VN', 'Low-cost', 5, 'BL', NULL, 'TP. Hồ Chí Minh', '+842838488800', 'Subsidiary', 'PIC');
 
-insert into airline (aid, name, nation, service, number_of_planes, airline_code, hq_street, hq_city, hotline, airline_type, icao_code) values (5, 'VASCO', 'VN', 'Full-service', 5, '0V', NULL, 'TP. Hồ Chí Minh', '02838400000', 'Regional', 'VFC');
+insert into airline (aid, name, nation, service, number_of_planes, airline_code, hq_street, hq_city, hotline, airline_type, icao_code) values (5, 'VASCO', 'VN', 'Full-service', 5, '0V', NULL, 'TP. Hồ Chí Minh', '+842838400000', 'Regional', 'VFC');
 
 insert into airline (aid, name, nation, service, number_of_planes, airline_code, hq_street, hq_city, hotline, airline_type, icao_code) values (6, 'Air France', 'FR', 'Full-service', 220, 'AF', '45 Rue de Paris', 'Tremblay-en-France', '+33969393654', 'Flag carrier', 'AFR');
 
@@ -129,65 +129,65 @@ insert into flight_airline (fid, aid) values (20, 14);
 -- passenger (30 dòng); Nguyễn Văn An (pid 1, 26) và Trần Minh Quân (pid 6, 17)
 -- đi 2 chuyến nên mỗi người có 2 dòng á
 
-insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (1, 'Nguyễn', 'Văn', 'An', '1995-03-12', 'Male', NULL, '079095001234', 'VN', '0901234567', 'an.nguyen@example.com', '123 Lê Lợi', 'Phường Bến Thành', 'TP. Hồ Chí Minh', 'VN', 1);
+insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (1, 'Nguyễn', 'Văn', 'An', '1995-03-12', 'Male', NULL, '079095001234', 'VN', '+84901234567', 'an.nguyen@example.com', '123 Lê Lợi', 'Phường Bến Thành', 'TP. Hồ Chí Minh', 'VN', 1);
 
-insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (2, 'Trần', 'Thị Bích', 'Ngọc', '1998-07-25', 'Female', NULL, '001198004567', 'VN', '0912345678', 'ngoc.tran@example.com', '45 Hàng Bài', 'Phường Hoàn Kiếm', 'Hà Nội', 'VN', 1);
+insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (2, 'Trần', 'Thị Bích', 'Ngọc', '1998-07-25', 'Female', NULL, '001198004567', 'VN', '+84912345678', 'ngoc.tran@example.com', '45 Hàng Bài', 'Phường Hoàn Kiếm', 'Hà Nội', 'VN', 1);
 
-insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (3, 'Phạm', 'Quốc', 'Bảo', '1988-06-30', 'Male', NULL, '079088002468', 'VN', '0987654321', NULL, NULL, NULL, NULL, NULL, 1);
+insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (3, 'Phạm', 'Quốc', 'Bảo', '1988-06-30', 'Male', NULL, '079088002468', 'VN', '+84987654321', NULL, NULL, NULL, NULL, NULL, 1);
 
-insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (4, 'Lê', 'Minh', 'Khoa', '2000-01-05', 'Male', NULL, '048200007890', 'VN', '0934567890', 'khoa.le@example.com', '78 Bạch Đằng', 'Phường Hải Châu', 'Đà Nẵng', 'VN', 2);
+insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (4, 'Lê', 'Minh', 'Khoa', '2000-01-05', 'Male', NULL, '048200007890', 'VN', '+84934567890', 'khoa.le@example.com', '78 Bạch Đằng', 'Phường Hải Châu', 'Đà Nẵng', 'VN', 2);
 
-insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (5, 'Hoàng', 'Thị', 'Mai', '1992-11-18', 'Female', NULL, '036192003355', 'VN', '0978123456', 'mai.hoang@example.com', '12 Trần Hưng Đạo', NULL, 'Ninh Bình', 'VN', 2);
+insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (5, 'Hoàng', 'Thị', 'Mai', '1992-11-18', 'Female', NULL, '036192003355', 'VN', '+84978123456', 'mai.hoang@example.com', '12 Trần Hưng Đạo', NULL, 'Ninh Bình', 'VN', 2);
 
-insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (6, 'Trần', 'Minh', 'Quân', '1990-04-02', 'Male', NULL, '001090012345', 'VN', '0903111222', 'quan.tran@example.com', '27 Láng Hạ', 'Phường Đống Đa', 'Hà Nội', 'VN', 3);
+insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (6, 'Trần', 'Minh', 'Quân', '1990-04-02', 'Male', NULL, '001090012345', 'VN', '+84903111222', 'quan.tran@example.com', '27 Láng Hạ', 'Phường Đống Đa', 'Hà Nội', 'VN', 3);
 
-insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (7, 'Đỗ', 'Thùy', 'Linh', '2003-09-14', 'Female', NULL, '031303006789', 'VN', '0961555777', 'linh.do@example.com', '8 Lạch Tray', NULL, 'Hải Phòng', 'VN', 3);
+insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (7, 'Đỗ', 'Thùy', 'Linh', '2003-09-14', 'Female', NULL, '031303006789', 'VN', '+84961555777', 'linh.do@example.com', '8 Lạch Tray', NULL, 'Hải Phòng', 'VN', 3);
 
-insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (8, 'Vũ', 'Đức', 'Thắng', '1985-12-01', 'Male', NULL, '034085004321', 'VN', '0915888999', NULL, NULL, NULL, NULL, NULL, 3);
+insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (8, 'Vũ', 'Đức', 'Thắng', '1985-12-01', 'Male', NULL, '034085004321', 'VN', '+84915888999', NULL, NULL, NULL, NULL, NULL, 3);
 
-insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (9, 'Ngô', 'Thanh', 'Tâm', '1997-02-20', 'Female', NULL, '075197002222', 'VN', '0938222333', 'tam.ngo@example.com', '15 Võ Thị Sáu', NULL, 'Đồng Nai', 'VN', 4);
+insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (9, 'Ngô', 'Thanh', 'Tâm', '1997-02-20', 'Female', NULL, '075197002222', 'VN', '+84938222333', 'tam.ngo@example.com', '15 Võ Thị Sáu', NULL, 'Đồng Nai', 'VN', 4);
 
-insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (10, 'Bùi', 'Gia', 'Huy', '2005-06-11', 'Male', NULL, '092205001111', 'VN', '0939444555', 'huy.bui@example.com', NULL, NULL, 'Cần Thơ', 'VN', 4);
+insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (10, 'Bùi', 'Gia', 'Huy', '2005-06-11', 'Male', NULL, '092205001111', 'VN', '+84939444555', 'huy.bui@example.com', NULL, NULL, 'Cần Thơ', 'VN', 4);
 
-insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (11, 'Lê', 'Thu', 'Hà', '1993-08-08', 'Female', NULL, '001193007777', 'VN', '0904777888', 'ha.le@example.com', '10 Trần Duy Hưng', 'Phường Cầu Giấy', 'Hà Nội', 'VN', 5);
+insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (11, 'Lê', 'Thu', 'Hà', '1993-08-08', 'Female', NULL, '001193007777', 'VN', '+84904777888', 'ha.le@example.com', '10 Trần Duy Hưng', 'Phường Cầu Giấy', 'Hà Nội', 'VN', 5);
 
-insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (12, 'Lê', 'Hoàng', 'Nam', '1991-01-15', 'Male', NULL, '001091006666', 'VN', '0904666777', 'nam.le@example.com', '10 Trần Duy Hưng', 'Phường Cầu Giấy', 'Hà Nội', 'VN', 5);
+insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (12, 'Lê', 'Hoàng', 'Nam', '1991-01-15', 'Male', NULL, '001091006666', 'VN', '+84904666777', 'nam.le@example.com', '10 Trần Duy Hưng', 'Phường Cầu Giấy', 'Hà Nội', 'VN', 5);
 
-insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (13, 'Phan', 'Văn', 'Tài', '1979-03-03', 'Male', NULL, '031079005432', 'VN', '0912000111', NULL, NULL, NULL, NULL, NULL, 6);
+insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (13, 'Phan', 'Văn', 'Tài', '1979-03-03', 'Male', NULL, '031079005432', 'VN', '+84912000111', NULL, NULL, NULL, NULL, NULL, 6);
 
-insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (14, 'Đặng', 'Ngọc', 'Ánh', '1999-10-10', 'Female', NULL, '079199008888', 'VN', '0905999000', 'anh.dang@example.com', '200 Nguyễn Thị Minh Khai', NULL, 'TP. Hồ Chí Minh', 'VN', 7);
+insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (14, 'Đặng', 'Ngọc', 'Ánh', '1999-10-10', 'Female', NULL, '079199008888', 'VN', '+84905999000', 'anh.dang@example.com', '200 Nguyễn Thị Minh Khai', NULL, 'TP. Hồ Chí Minh', 'VN', 7);
 
-insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (15, 'Huỳnh', 'Tấn', 'Phát', '1987-07-07', 'Male', NULL, '048087003030', 'VN', '0935303030', 'phat.huynh@example.com', '50 Nguyễn Văn Linh', NULL, 'Đà Nẵng', 'VN', 8);
+insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (15, 'Huỳnh', 'Tấn', 'Phát', '1987-07-07', 'Male', NULL, '048087003030', 'VN', '+84935303030', 'phat.huynh@example.com', '50 Nguyễn Văn Linh', NULL, 'Đà Nẵng', 'VN', 8);
 
-insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (16, 'Trương', 'Mỹ', 'Duyên', '2001-05-25', 'Female', NULL, '056301004545', 'VN', '0368454545', 'duyen.truong@example.com', NULL, NULL, 'Khánh Hòa', 'VN', 9);
+insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (16, 'Trương', 'Mỹ', 'Duyên', '2001-05-25', 'Female', NULL, '056301004545', 'VN', '+84368454545', 'duyen.truong@example.com', NULL, NULL, 'Khánh Hòa', 'VN', 9);
 
-insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (17, 'Trần', 'Minh', 'Quân', '1990-04-02', 'Male', NULL, '001090012345', 'VN', '0903111222', 'quan.tran@example.com', '27 Láng Hạ', 'Phường Đống Đa', 'Hà Nội', 'VN', 10);
+insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (17, 'Trần', 'Minh', 'Quân', '1990-04-02', 'Male', NULL, '001090012345', 'VN', '+84903111222', 'quan.tran@example.com', '27 Láng Hạ', 'Phường Đống Đa', 'Hà Nội', 'VN', 10);
 
-insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (18, 'Mai', 'Phương', 'Thảo', '1996-12-24', 'Female', NULL, '038196001212', 'VN', '0388121212', 'thao.mai@example.com', NULL, NULL, 'Thanh Hóa', 'VN', 10);
+insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (18, 'Mai', 'Phương', 'Thảo', '1996-12-24', 'Female', NULL, '038196001212', 'VN', '+84388121212', 'thao.mai@example.com', NULL, NULL, 'Thanh Hóa', 'VN', 10);
 
-insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (19, 'Nguyễn', 'Hoàng', 'Long', '1989-09-09', 'Male', 'C2345678', '079089009999', 'VN', '0909999000', 'long.nguyen@example.com', '5 Đồng Khởi', 'Phường Sài Gòn', 'TP. Hồ Chí Minh', 'VN', 11);
+insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (19, 'Nguyễn', 'Hoàng', 'Long', '1989-09-09', 'Male', 'C2345678', '079089009999', 'VN', '+84909999000', 'long.nguyen@example.com', '5 Đồng Khởi', 'Phường Sài Gòn', 'TP. Hồ Chí Minh', 'VN', 11);
 
 insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (20, 'Dubois', NULL, 'Claire', '1990-11-02', 'Female', '22AB12345', NULL, 'FR', '+33612345678', 'claire.dubois@example.com', '12 Rue de Rivoli', NULL, 'Paris', 'FR', 11);
 
 insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (21, 'Martin', NULL, 'Lucas', '1985-02-17', 'Male', '19CD54321', NULL, 'FR', '+33698765432', 'lucas.martin@example.com', NULL, NULL, 'Lyon', 'FR', 11);
 
-insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (22, 'Phạm', 'Thị', 'Hương', '1994-05-05', 'Female', 'C3456789', '001194005050', 'VN', '0983050505', 'huong.pham@example.com', '18 Phan Đình Phùng', 'Phường Ba Đình', 'Hà Nội', 'VN', 12);
+insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (22, 'Phạm', 'Thị', 'Hương', '1994-05-05', 'Female', 'C3456789', '001194005050', 'VN', '+84983050505', 'huong.pham@example.com', '18 Phan Đình Phùng', 'Phường Ba Đình', 'Hà Nội', 'VN', 12);
 
 insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (23, 'Tan', 'Wei', 'Ming', '1988-08-18', 'Male', 'K1234567A', NULL, 'SG', '+6591234567', 'weiming.tan@example.com', NULL, NULL, 'Singapore', 'SG', 13);
 
-insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (24, 'Võ', 'Thanh', 'Sơn', '1990-02-02', 'Male', 'C4567890', '079090002020', 'VN', '0902020202', 'son.vo@example.com', NULL, NULL, 'TP. Hồ Chí Minh', 'VN', 13);
+insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (24, 'Võ', 'Thanh', 'Sơn', '1990-02-02', 'Male', 'C4567890', '079090002020', 'VN', '+84902020202', 'son.vo@example.com', NULL, NULL, 'TP. Hồ Chí Minh', 'VN', 13);
 
 insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (25, 'Prasert', NULL, 'Somchai', '1982-01-21', 'Male', 'AA1234567', NULL, 'TH', '+66812345678', 'somchai.p@example.com', NULL, NULL, 'Bangkok', 'TH', 14);
 
 insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (26, 'Kim', NULL, 'Min-jun', '1995-07-12', 'Male', 'M12345678', NULL, 'KR', '+821012345678', 'minjun.kim@example.com', NULL, NULL, 'Seoul', 'KR', 15);
 
-insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (27, 'Nguyễn', 'Văn', 'An', '1995-03-12', 'Male', 'C5678901', '079095001234', 'VN', '0901234567', 'an.nguyen@example.com', '123 Lê Lợi', 'Phường Bến Thành', 'TP. Hồ Chí Minh', 'VN', 15);
+insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (27, 'Nguyễn', 'Văn', 'An', '1995-03-12', 'Male', 'C5678901', '079095001234', 'VN', '+84901234567', 'an.nguyen@example.com', '123 Lê Lợi', 'Phường Bến Thành', 'TP. Hồ Chí Minh', 'VN', 15);
 
 insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (28, 'Sato', NULL, 'Yuki', '1998-03-03', 'Female', 'TK1234567', NULL, 'JP', '+819012345678', 'yuki.sato@example.com', NULL, NULL, 'Tokyo', 'JP', 16);
 
 insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (29, 'Sharma', NULL, 'Ravi', '1985-04-18', 'Male', 'P1234567', NULL, 'IN', '+919812345678', 'ravi.sharma@example.com', NULL, NULL, 'New Delhi', 'IN', 18);
 
-insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (30, 'Đinh', 'Công', 'Minh', '1980-10-20', 'Male', 'C6789012', '040080001919', 'VN', '0919191919', 'minh.dinh@example.com', NULL, NULL, 'Nghệ An', 'VN', 19);
+insert into passenger (pid, last_name, middle_name, first_name, dob, gender, passport, id_card, nationality, phone, email, street, ward, city, country, fid) values (30, 'Đinh', 'Công', 'Minh', '1980-10-20', 'Male', 'C6789012', '040080001919', 'VN', '+84919191919', 'minh.dinh@example.com', NULL, NULL, 'Nghệ An', 'VN', 19);
 
 -- ticket (30 dòng); date, time, departure, destination khớp với chuyến bay của khách nha
 

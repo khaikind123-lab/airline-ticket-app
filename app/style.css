@@ -25,9 +25,165 @@ a {
   color: #1F6FB2;
 }
 
-/* Back links jump to a part of the main page (#search, #add, ...): leave a little space above it */
+/* Back links and the bar at the top jump to a part of the main page (#search, #ticket, ...):
+   leave space above it for the bar */
 [id] {
-  scroll-margin-top: 12px;
+  scroll-margin-top: 56px;
+}
+
+/* the bar at the top of the main page: it stays there while the page scrolls */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  align-items: center;
+  margin: 0 -24px 14px -24px;
+  padding: 9px 24px;
+  background-color: #0E1A2B;
+  color: #FFFFFF;
+  border-bottom: 4px solid #F2B134;
+}
+
+.topbar a {
+  color: #F2B134;
+  margin-left: 6px;
+}
+
+/* two columns: the tables on the left, the forms on the right */
+.layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.data {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* on the main page each column scrolls by itself and the page does not move:
+   the forms stay on screen while you look through the tables, so you can type and look at the data together */
+body.main {
+  margin-bottom: 0;
+}
+
+body.main .layout {
+  height: calc(100vh - 62px);
+}
+
+body.main .data, .tools {
+  height: 100%;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.tools {
+  flex: 0 0 540px;
+}
+
+/* in a column that scrolls by itself the bar is not in the way; the round buttons sit by the tables */
+@media (min-width: 1001px) {
+  body.main .jump {
+    right: 600px;
+  }
+  .tools [id], body.main .data [id] {
+    scroll-margin-top: 0;
+  }
+}
+
+/* the names of the boxes stay on one line */
+.tools td:first-child, .form-side td:first-child {
+  white-space: nowrap;
+}
+
+.tools h3:first-child {
+  margin-top: 0;
+}
+
+/* the form part of the Add and Edit pages */
+.form-side {
+  flex: 0 0 auto;
+  max-width: 680px;
+}
+
+/* one box per table, with its own scroll bars, so five tables fit on one screen */
+.box {
+  margin-bottom: 16px;
+}
+
+.box-title {
+  font-weight: bold;
+  color: #0E1A2B;
+  margin-bottom: 4px;
+}
+
+.box-title small {
+  font-weight: normal;
+  color: #6B7685;
+}
+
+.scroll {
+  max-height: 290px;
+  overflow: auto;
+  border: 1px solid #D5DCE6;
+}
+
+.scroll table[border] {
+  margin: 0;
+}
+
+/* the column names stay visible while a box scrolls */
+.scroll table[border] th {
+  position: sticky;
+  top: 0;
+}
+
+/* the small grey note next to a box of a form */
+td.note {
+  color: #6B7685;
+  font-size: 12px;
+  max-width: 260px;
+}
+
+/* the two round buttons in the corner: to the top, to the bottom */
+.jump {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 6;
+}
+
+.jump a {
+  display: block;
+  width: 38px;
+  height: 38px;
+  line-height: 38px;
+  margin-top: 8px;
+  text-align: center;
+  text-decoration: none;
+  color: #FFFFFF;
+  background-color: #1F6FB2;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.jump a:hover {
+  background-color: #0E1A2B;
+}
+
+/* a narrow window: the forms go under the tables */
+@media (max-width: 1000px) {
+  .layout, body.main .layout {
+    display: block;
+    height: auto;
+  }
+  body.main .data, .tools {
+    height: auto;
+    overflow-y: visible;
+  }
 }
 
 /* the data tables (the PHP code gives them border='1') */

@@ -20,12 +20,15 @@ $con = connectDb();
 
 // step 1: an empty form for the chosen table
 if (!isset($_POST["save"])) {
+    // the form on the left, the tables it refers to on the right (so nobody has to go back to look up an id)
+    echo "<div class='layout'><div class='form-side'>";
     echo "Add a row to " . h($table === "passenger" ? "passenger and ticket" : $table) . "<br>";
     echo "<form action='./add.php' method='post'>";
     echo "<input type='hidden' name='table' value='" . h($table) . "'><input type='hidden' name='save' value='1'><table>";
     if ($table === "airline" || $table === "flight") {
         foreach (editableTables()[$table]["columns"] as $name => $column) {
-            echo "<tr><td>" . h($name) . ":</td><td>" . editInput($con, $name, $column, null) . "</td></tr>";
+            echo "<tr><td>" . h($name) . ":</td><td>" . editInput($con, $name, $column, $name === "nation" ? "VN" : null) . "</td>"
+                . (isset(NOTES[$name]) ? note(NOTES[$name]) : "") . "</tr>";
         }
         if ($table === "airline") {
             echo "<tr><td>flights it operates<br>(optional):</td><td>" . checkboxList($con, "flight") . "</td></tr>";
@@ -41,7 +44,11 @@ if (!isset($_POST["save"])) {
     } else {
         passengerForm($con);
     }
-    echo "</table><input type='submit' value='Add'></form><br><a href='" . backLink() . "'>Back</a></body></html>";
+    echo "</table><input type='submit' value='Add'></form><br><a href='" . backLink() . "'>Back</a></div>";
+    $related = ["airline" => ["airline", "flight"], "flight" => ["flight", "airline"],
+                "flight_airline" => ["flight_airline", "flight", "airline"], "passenger" => ["flight", "passenger", "ticket"]];
+    sideTables($con, $related[$table]);
+    echo "</div></body></html>";
     mysqli_close($con);
     exit;
 }
@@ -135,25 +142,28 @@ function passengerForm(mysqli $con): void
 {
     echo "<tr><td>Flight:</td><td><select name='fid'>";
     flightOptions($con);
-    echo "</select></td></tr>";
+    echo "</select></td>" . note("the ticket takes its date, time and route from this flight") . "</tr>";
     $fields = [["Last name", "last_name", 50, true], ["Middle name", "middle_name", 50, false], ["First name", "first_name", 50, true]];
     foreach ($fields as [$label, $name, $max, $required]) {
-        echo "<tr><td>" . $label . ":</td><td><input type='text' name='" . $name . "' maxlength='" . $max . "'" . ($required ? " required" : "") . "></td></tr>";
+        echo "<tr><td>" . $label . ":</td><td><input type='text' name='" . $name . "' maxlength='" . $max . "'" . ($required ? " required" : "") . "></td>"
+            . note(NOTES[$name]) . "</tr>";
     }
-    echo "<tr><td>Date of birth:</td><td><input type='date' name='dob' required></td></tr>";
+    echo "<tr><td>Date of birth:</td><td><input type='date' name='dob' required></td>" . note(NOTES["dob"]) . "</tr>";
     echo "<tr><td>Gender:</td><td><select name='gender'><option value='Male'>Male</option><option value='Female'>Female</option>"
         . "<option value='Other'>Other</option></select></td></tr>";
-    $fields = [["Nationality", "nationality", 2, true], ["ID card (CCCD)", "id_card", 12, false], ["Passport", "passport", 9, false],
-               ["Phone", "phone", 16, false], ["Email", "email", 100, false], ["Street", "street", 100, false], ["Ward", "ward", 50, false],
-               ["City", "city", 50, false], ["Country", "country", 2, false], ["Seat", "seat", 4, false]];
-    foreach ($fields as [$label, $name, $max, $required]) {
-        echo "<tr><td>" . $label . ":</td><td><input type='text' name='" . $name . "' maxlength='" . $max . "'"
-            . ($name === "nationality" ? " value='VN'" : "") . ($required ? " required" : "") . "></td></tr>";
+    echo "<tr><td>Nationality:</td><td>" . listSelect("nationality", listLabels("country"), "VN") . "</td></tr>";
+    $fields = [["ID card (CCCD)", "id_card", 12], ["Passport", "passport", 9], ["Phone", "phone", 16], ["Email", "email", 100],
+               ["Street", "street", 100], ["Ward", "ward", 50], ["City", "city", 50]];
+    foreach ($fields as [$label, $name, $max]) {
+        echo "<tr><td>" . $label . ":</td><td><input type='text' name='" . $name . "' maxlength='" . $max . "'></td>" . note(NOTES[$name]) . "</tr>";
     }
+    echo "<tr><td>Country:</td><td>" . listSelect("country", listLabels("country"), null, true) . "</td>" . note("optional; the country of the address") . "</tr>";
+    echo "<tr><td>Seat:</td><td><input type='text' name='seat' maxlength='4'></td>" . note(NOTES["seat"]) . "</tr>";
     echo "<tr><td>Class:</td><td><select name='type'><option value='Economy'>Economy</option><option value='Premium Economy'>Premium Economy</option>"
         . "<option value='Business'>Business</option><option value='First Class'>First Class</option></select></td></tr>";
-    echo "<tr><td>Price (VND):</td><td><input type='text' name='price' required></td></tr>";
-    echo "<tr><td>Status:</td><td><select name='status'><option value='Booked'>Booked</option><option value='Paid'>Paid</option></select></td></tr>";
+    echo "<tr><td>Price (VND):</td><td><input type='text' name='price' required></td>" . note(NOTES["price"]) . "</tr>";
+    echo "<tr><td>Status:</td><td><select name='status'><option value='Booked'>Booked</option><option value='Paid'>Paid</option></select></td>"
+        . note("Booked: not paid yet") . "</tr>";
 }
 
 // add a passenger and their ticket; the ticket takes its date, time, departure and destination from the flight
